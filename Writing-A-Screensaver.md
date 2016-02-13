@@ -11,7 +11,10 @@ a web page. There are a few steps:
 
 ## Getting Set Up
 
-In the preferences window, you can specify a custom directory to load screensavers from. It needs to be a JSON array and will look a little like this:
+In the preferences window, you can specify a custom directory for your
+screensavers. There's a little file picker widget there you can use to find
+your path. Once you're done, the input field will be a JSON array and will
+look a little like this:
 
 ```
 Local Sources:
@@ -19,16 +22,22 @@ Local Sources:
 
 ```
 
-If you were planning to add your work to Before Dawn, then you could clone the before-dawn-screensavers repo, and specify the path to it here.
+If you were planning to add your work to Before Dawn, then you could clone the
+before-dawn-screensavers repo, and specify the path to it here. If you do
+this, you might want to remove the 'Github Repo URL' option -- otherwise
+you'll be loading the same screensavers twice.
 
 
-Once you've created that directory, put another subdirectory in it to hold your screensaver:
+Once you've created that directory, put another subdirectory in it to hold
+your screensaver:
+
 
 ```
 /path/to/your/directory/flying-coffee-makers
 ```
 
-This directory should hold any assets for your screensaver -- any HTML or javascript, any images, etc.
+This directory should hold any assets for your screensaver -- any HTML,
+Javascript, CSS, and assets you need to render your screensaver.
 
 **NOTE:** you can copy a starter template from the [before-dawn-screensavers](before-dawn-screensavers) repository.
 
@@ -47,11 +56,11 @@ content that looks something like this:
 }
 ```
 
-The name, description, and aboutUrl fields are used when displaying all the
-screensavers in the preferences window. The `source` key specifies what to
-load when running your screensaver. It should either point to an HTML file in
-your directory, or if you want to host your screensaver on a webserver, it
-should be a URL pointing to that location.
+The name, description, and aboutUrl fields are used to display a little
+information about the screensavers in the preferences window. The `source` key
+specifies what to load when running your screensaver. It should either point
+to an HTML file in your directory, or if you want to host your screensaver on
+a webserver, it should be a URL pointing to that location.
 
 When Before Dawn loads, it will scan the contents of any specified
 directories for files named `saver.json` and will use the content of
@@ -84,4 +93,51 @@ index.html?width=800&height=600&platform=darwin&preview=0&screenshot=etc
 Before Dawn will also pass in any custom parameters that you specified.
 
 ### Custom Parameters
+
+You might want to have some configurable options for your screensaver. For
+example, you could have a screensaver that loaded a user-specified URL. You
+might want to have some options to configure the frame rate or allow the user
+to control how much CPU your screensaver uses.
+
+Before Dawn has a few simple options for this that you can specify in the JSON
+file for your screensaver. There is an optional `options` section where you
+can specify fields that you would like the user to be able to control in the
+preferences window. At the moment, there are two kinds of fields: **text** for
+text entry, and a **slider** for numeric values.
+
+Here's a text example from the run-url screensaver:
+
+```
+  "options":[
+    {
+      "name": "load_url",
+      "type": "text",
+      "description": "url?"
+    }
+  ]
+```
+
+And here's a slider from the emoji starfield screensaver:
+
+```
+  "options":[
+    {
+      "name": "density",
+      "type": "slider",
+      "description": "how dense?",
+      "min": "1",
+      "max": "100",
+      "default": "75"
+    }
+  ]
+```
+
+You can add these parameters to your JSON file, and then the user can alter
+them in the preferences window. Then, when your screensaver is loaded, those
+parameter will be passed on the URL like this:
+
+
+```
+index.html?width=800&height=600&platform=darwin&preview=0&load_url=foo&density=100
+```
 
