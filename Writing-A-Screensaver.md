@@ -9,7 +9,9 @@ a web page. There are a few steps:
 - add a saver.json file
 - profit!
 
-## Getting Set Up
+## Initial Setup
+
+Before you can add a screensaver, you'll need to tell Before Dawn how to load it.
 
 In the preferences window, you can specify a custom directory for your
 screensavers. There's a little file picker widget there you can use to find
