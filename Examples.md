@@ -9,9 +9,9 @@ pretty simple HTML file:
     <title>Screen Flipper</title>
     <style>
 			// rotate any images by 180 degrees to flip them upside down
-     img {
-       transform: rotate(180deg);
-     }
+			img {
+				transform: rotate(180deg);
+			}
     </style>
   </head>
   <body>
@@ -36,7 +36,7 @@ pretty simple HTML file:
 		var url = unescape(decodeURIComponent(window.urlParams.screenshot));
 		img.src = url;
   
-  	// set the width/height of the image to match the width/height specified as incoming URL parameters 
+		// set the width/height of the image to match the width/height specified as incoming URL parameters 
 		if ( typeof(window.urlParams.width) !== "undefined" ) {
 			img.width = window.urlParams.width;
 			img.height = window.urlParams.height;
