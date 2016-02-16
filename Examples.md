@@ -1,3 +1,6 @@
+
+## A Relatively Simple Screensaver
+
 Here's an example of a screensaver that uses the screenshot URL, but doesn't
 involve any extra libraries or complicated code. The main code all fits into a
 pretty simple HTML file:
@@ -58,3 +61,117 @@ Then, the saver.json would also be simple and look like this:
 ```
 
 That's it!
+
+
+## A More Complicated Screensaver
+
+The Flying Emoji screensaver involves using an extra JS library, some image
+assets, and a configurable setting. 
+
+The folder for this screensaver has these files:
+
+```
+saver.json
+index.html
+emoji.pde
+processing.js
+data
+	1.png
+	2.png
+	...
+	872.png
+```
+
+
+The JSON file for this screensaver looks a lot like the prior example, except
+that it also has an option specified:
+
+```
+{
+  "name":"Emoji Starfield",
+  "source": "index.html",
+  "description": "Emoji flying through space",
+  "aboutUrl": "http://muffinlabs.com/",
+  "options":[
+    {
+      "name": "density",
+      "type": "slider",
+      "description": "how dense?",
+      "min": "1",
+      "max": "100",
+      "default": "75"
+    }
+  ]
+}
+
+```
+
+When the user picks this screensaver in the preferences window, there will be
+a slider which controls how many emoji are on the screen at once.
+
+Here's the main HTML for this screensaver:
+
+```
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Emoji Screensaver!</title>
+    <script>
+      window.urlParams = window.location.search.split(/[?&]/).slice(1).map(function(paramPair) {
+        return paramPair.split(/=(.+)?/).slice(0, 2);
+      }).reduce(function (obj, pairArray) {            
+        obj[pairArray[0]] = pairArray[1];
+        return obj;
+      }, {});
+    </script>
+    <script src="processing.js"></script>
+    <canvas data-processing-sources="emoji.pde"></canvas>
+  </head>
+  <body>
+    
+  </body>
+</html>
+```
+
+It's using processing.js to render the screensaver, so it has been included
+here. PJS will load emoji.pde. Both of these files are right in the main
+folder of the screensaver.
+
+emoji.pde is a PJS script, and including the whole thing here probably isn't
+very useful, but most of the important stuff happens in the setup function:
+
+
+```
+// There are 872 images in the data directory. Putting their start/end
+// numbers here rather than hardcoding them
+int min_sprite = 1;
+int max_sprite = 872;
+
+void setup() {
+	// check for our urlParams object. this was loaded in index.html
+  if ( typeof(window.urlParams) !== "undefined" ) {
+    display_width = window.urlParams.width;
+    display_height = window.urlParams.height;
+
+		// this is the value of the slider in the prefs window. it controls
+		// the count variable, which is how many emoji we put on the screen
+    if ( typeof(window.urlParams.density) !== "undefined" ) {
+      count = window.urlParams.density * 2;
+      console.log("set count to " + count);
+    }
+  }
+  else {
+    display_width = screen.width;
+    display_height = screen.height;
+  }
+  
+	// some other setup/etc
+
+}
+```
+
+There's obviously a lot of details in the processing script, but this covers
+most of the main setup.
+
+
+

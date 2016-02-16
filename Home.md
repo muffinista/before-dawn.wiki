@@ -6,5 +6,6 @@ Welcome to the Before Dawn wiki! You can read about lots of exciting things here
 - How to get started with [development](development) of Before Dawn
 - [Writing a Screensaver](Writing-A-Screensaver) for Before Dawn
 - [Sharing your work](Sharing)
+- some [examples](Examples) of screensavers
 
 
