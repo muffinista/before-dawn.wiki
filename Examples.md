@@ -1,9 +1,11 @@
 
 ## A Relatively Simple Screensaver
 
-Here's an example of a screensaver that uses the screenshot URL, but doesn't
-involve any extra libraries or complicated code. The main code all fits into a
-pretty simple HTML file:
+The [Screen Flipper](https://github.com/muffinista/before-dawn-screensavers/tree/master/flip-screen) 
+screensaver is fairly straightforward, and doesn't require any extra
+libraries and just a bit of javascript. However,
+it does use the screenshot URL provided by Before Dawn. The main code all fits
+into a pretty simple HTML file:
 
 ```
 <!DOCTYPE html>
@@ -48,7 +50,7 @@ pretty simple HTML file:
 </html>
 ```
 
-Then, the saver.json would also be simple and look like this:
+The `saver.json` is quite simple and looks a lot like this:
 
 ```
 {
@@ -65,8 +67,9 @@ That's it!
 
 ## A More Complicated Screensaver
 
-The Flying Emoji screensaver involves using an extra JS library, some image
-assets, and a configurable setting. 
+The [Flying Emoji](https://github.com/muffinista/before-dawn-screensavers/tree/master/emoji) 
+screensaver involves using an extra JS library, some image assets, 
+and a configurable setting.
 
 The folder for this screensaver has these files:
 
@@ -75,7 +78,7 @@ saver.json
 index.html
 emoji.pde
 processing.js
-data
+data/
 	1.png
 	2.png
 	...
@@ -133,11 +136,11 @@ Here's the main HTML for this screensaver:
 </html>
 ```
 
-It's using processing.js to render the screensaver, so it has been included
-here. PJS will load emoji.pde. Both of these files are right in the main
-folder of the screensaver.
+It's using [processing.js](http://processingjs.org/) to render the
+screensaver, so it has been included here. PJS will load `emoji.pde`. Both of
+these files are right in the main folder of the screensaver.
 
-emoji.pde is a PJS script, and including the whole thing here probably isn't
+`emoji.pde` is a PJS script, and including the whole thing here probably isn't
 very useful, but most of the important stuff happens in the setup function:
 
 
@@ -171,7 +174,7 @@ void setup() {
 ```
 
 There's obviously a lot of details in the processing script, but this covers
-most of the main setup.
+the fundamentals of how the script actually interacts with Before Dawn.
 
 
 
