@@ -11,12 +11,14 @@ git clone git@github.com:muffinista/before-dawn.git
 cd ./before-dawn
 ```
 
-Then, install all the NPM modules:
+The root directory of the repo contains a bunch of scripts for building the application, some tool scripts, tests, etc. The main application is in the `app` directory. You'll need to cd into that directory and install some node modules:
+
 ```
+cd app
 npm install
 ```
 
-Next, you will need to rebuild a module to work with Electron. Basically,
+Next, you might need to rebuild a module to work with Electron. Basically,
 Electron and Node don't always have the same internal version of the V8 JS
 engine, so you need to recompile this module to get it to work with Electron:
 
