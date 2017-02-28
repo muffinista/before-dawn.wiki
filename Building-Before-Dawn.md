@@ -2,7 +2,7 @@ If you want to experiment with building your own copy of Before Dawn,
 you'll need to do a few things:
 
 * [Install Node](https://nodejs.org/en/download/)
-* Install grunt-cli `sudo npm i -g grunt-cli`
+* Install `grunt-cli` `sudo npm i -g grunt-cli`
 * Install any packages you might need to build the application. On
   Ubuntu, something like `sudo apt-get install libx11-dev libxss-dev
   icnsutils graphicsmagick` will work. You might need to install other
