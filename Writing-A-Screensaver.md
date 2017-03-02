@@ -1,5 +1,3 @@
-# Writing Screensavers
-
 Writing a screensaver for Before Dawn is just about as simple as building
 a web page. There are a few steps:
 
