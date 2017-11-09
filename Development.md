@@ -4,45 +4,60 @@ clone the repository, you'll need to install any dependencies, compile
 a few things with grunt, and compile a couple modules. It will look a
 little like this:
 
+Step Zero: [Install node](https://nodejs.org/en/download/). If you're using Windows, you also need to install [windows-build-tools](https://github.com/felixrieseberg/windows-build-tools). Finally, you'll need to [install yarn](https://yarnpkg.com/en/docs/install) and [grunt](https://gruntjs.com/getting-started).
 
-First, clone the code:
+
+OK! Now, clone the code:
 ```
 git clone git@github.com:muffinista/before-dawn.git
 cd ./before-dawn
 ```
 
-The root directory of the repo contains a bunch of scripts for building the application, some tool scripts, tests, etc. The main application is in the `app` directory. You'll need to cd into that directory and install some node modules:
+Then, install all the required modules. Right now, Before Dawn uses yarn to handle dependencies. I'd prefer to use npm (and keep the number of extra packages required to a minimum), but right now, yarn does a better job of handling cross-platform issues. Anyway, install yarn and then run:
 
 ```
-cd app
-npm install
+yarn install
 ```
 
-Next, you might need to rebuild a module to work with Electron. Basically,
-Electron and Node don't always have the same internal version of the V8 JS
-engine, so you need to recompile this module to get it to work with Electron:
+This should install all the modules required to run and develop the application. It should also compile a few modules to work properly with Electron.
+
+(Old note that you can hopefully ignore):
+If a module ever gets re-installed and then not properly compiled, you might need to run a command like this to get it to work with Electron:
 
 
 ```
 ./node_modules/.bin/electron-rebuild -w node-system-idle-time
 ```
 
-The preferences window uses some React code and needs to be compiled
-if you make any changes. Running `grunt` will handle the compilation
-for you.
+A few parts of the application use React, and the CSS for the application uses Sass, so they need to be compiled. There is a gruntfile which will handle this for you:
 
 ```
 grunt
 ```
 
+Or you can run `grunt watch` and it should recompile things every time you make a change.
+
+
 At this point you are ready to run the app!
 
 ```
-npm run
+yarn start
 
 ```
 
-Once you've got your setup in place, you only need to run grunt if you change something in `prefs.jsx`.
+## Code Layout
+
+The root directory of the repo contains a bunch of scripts for building the application, some tool scripts, tests, etc. The code lives in the `app/` directory, and here's some highlights:
+
+- `main.js` is the main application code. It handles booting the app, launching things when needed, and detects when it is time to launch a screensaver.
+- `bootstrap.js` handles initializing some global variables
+- `app/html` holds the HTML for the preferences window, editor, etc.
+- `app/js` holds the Javascript needed to run those windows
+- `app/js/components` holds a couple React components used in the UI
+- `app/lib` holds a bunch of non-UI framework code.
+
+There's also a test suite in `test/`
+
 
 ## Command-Line Options
 
