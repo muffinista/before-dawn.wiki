@@ -1,10 +1,14 @@
 
 If you want to run the code, there's a few steps involved. Once you
 clone the repository, you'll need to install any dependencies, compile
-a few things with grunt, and compile a couple modules. It will look a
+a few things with webpack, and compile a couple modules. It will look a
 little like this:
 
-Step Zero: [Install node](https://nodejs.org/en/download/). If you're using Windows, you also need to install [windows-build-tools](https://github.com/felixrieseberg/windows-build-tools). Finally, you'll need to [install yarn](https://yarnpkg.com/en/docs/install) and [grunt](https://gruntjs.com/getting-started).
+Step Zero: [Install node](https://nodejs.org/en/download/). If you're
+using Windows, you also need to install
+[windows-build-tools](https://github.com/felixrieseberg/windows-build-tools).
+Finally, you'll need to
+[install yarn](https://yarnpkg.com/en/docs/install).
 
 
 OK! Now, clone the code:
@@ -19,42 +23,33 @@ Then, install all the required modules. Right now, Before Dawn uses yarn to hand
 yarn install
 ```
 
-This should install all the modules required to run and develop the application. It should also compile a few modules to work properly with Electron.
+This should install all the modules required to run and develop the
+application. It should also compile a few modules to work properly
+with Electron.
 
-(Old note that you can hopefully ignore):
-If a module ever gets re-installed and then not properly compiled, you might need to run a command like this to get it to work with Electron:
 
-
-```
-./node_modules/.bin/electron-rebuild -w node-system-idle-time
-```
-
-A few parts of the application use React, and the CSS for the application uses Sass, so they need to be compiled. There is a gruntfile which will handle this for you:
-
-```
-grunt
-```
-
-Or you can run `grunt watch` and it should recompile things every time you make a change.
+Before Dawn uses webpack to compile code and assets. You can run
+compilation and boot the app by running `yarn run dev`
 
 
 At this point you are ready to run the app!
 
-```
-yarn start
-
-```
-
 ## Code Layout
 
-The root directory of the repo contains a bunch of scripts for building the application, some tool scripts, tests, etc. The code lives in the `app/` directory, and here's some highlights:
+The root directory of the repo contains a bunch of scripts for
+building the application, some tool scripts, tests, etc. The code
+lives in the `src/` directory, and here's some highlights:
 
-- `main.js` is the main application code. It handles booting the app, launching things when needed, and detects when it is time to launch a screensaver.
-- `bootstrap.js` handles initializing some global variables
-- `app/html` holds the HTML for the preferences window, editor, etc.
-- `app/js` holds the Javascript needed to run those windows
-- `app/js/components` holds a couple React components used in the UI
-- `app/lib` holds a bunch of non-UI framework code.
+- Code for the main process is in `src/main`. In particular,
+  `index.js` is the main application code. It handles booting the app,
+  launching things when needed, and detects when it is time to launch
+  a screensaver.
+- `src/main/bootstrap.js` handles initializing some global variables
+- `src/index.ejs` is used to generate HTML templates for the windows
+  in the app.
+- `src/renderer` holds the Javascript needed to run those windows
+- `src/renderer/components` holds a bunch of Vue components used in the UI
+- `src/lib` holds a bunch of non-UI framework code.
 
 There's also a test suite in `test/`
 
