@@ -4,9 +4,11 @@ you'll need to do a few things:
 * [Install Node](https://nodejs.org/en/download/)
 * [Install Yarn](https://yarnpkg.com/en/docs/install)
 * Install any packages you might need to build the application. On
-  Ubuntu, something like `sudo apt-get install libx11-dev libxss-dev
-  icnsutils graphicsmagick` will work. You might need to install other
-  dependencies on Windows or OSX.
+  Ubuntu, something like:
+    `sudo apt install build-essential pkg-config libxss-dev`
+  will work. You might need to install other dependencies on Windows or OSX.
+
+
 
 There might be a few more steps involved on Windows. 
 
